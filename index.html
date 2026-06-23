@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ TaskFlow — Your Day, Organized</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="hero">
+    <span class="hero-emoji">✨</span>
+    <h1>TaskFlow</h1>
+    <p>Your day, beautifully organized</p>
+  </div>
+
+  <div class="card">
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-row">
+        <input
+          class="task-input"
+          id="taskInput"
+          type="text"
+          placeholder="What do you want to accomplish?"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button class="add-btn" id="addBtn" title="Add task">＋</button>
+      </div>
+      <div class="meta-row">
+        <select class="meta-select" id="prioritySelect">
+          <option value="none">🎯 No Priority</option>
+          <option value="high">🔴 High</option>
+          <option value="medium">🟠 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <input class="meta-date" id="dueDateInput" type="date" title="Due date" />
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Done ✓</button>
+      <button class="filter-btn" data-filter="high">🔴 High</button>
+      <button class="filter-btn" data-filter="medium">🟠 Medium</button>
+      <button class="filter-btn" data-filter="low">🟢 Low</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <div class="stat"><span class="stat-dot dot-all"></span><span id="totalCount">0 total</span></div>
+        <div class="stat"><span class="stat-dot dot-active"></span><span id="activeCount">0 active</span></div>
+        <div class="stat"><span class="stat-dot dot-done"></span><span id="doneCount">0 done</span></div>
+      </div>
+      <button class="clear-btn" id="clearDoneBtn">Clear Done</button>
+    </div>
+
+    <!-- Task list -->
+    <ul class="task-list" id="taskList"></ul>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Tasks are saved automatically · Press Enter to add ·&nbsp;<span id="footerDate"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
